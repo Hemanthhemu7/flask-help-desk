@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Sign In{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="auth-brand">
+    <span class="brand-badge">HD</span>
+    <span>IT SUPPORT PORTAL</span>
+  </div>
+  <h1>Welcome back</h1>
+  <p class="muted">Sign in to manage tickets with Flask + SQLite.</p>
+
+  <form method="post" class="stack-form">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" required autocomplete="username" placeholder="Enter username">
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Enter password">
+
+    <button type="submit" class="btn btn-primary full-width">Sign in</button>
+  </form>
+
+  <p class="auth-switch">New employee? <a href="{{ url_for('main.register') }}">Create an account</a></p>
+
+  <div class="demo-box">
+    <strong>Seeded demo accounts</strong>
+    <div><span>Admin:</span> <code>admin / admin123</code></div>
+    <div><span>Employee:</span> <code>employee / employee123</code></div>
+    <div><span>Technician:</span> <code>technician / tech123</code></div>
+  </div>
+</section>
+{% endblock %}
