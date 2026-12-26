@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Ticket #{{ ticket.id }}{% endblock %}
+{% block content %}
+<div class="back-row">
+  <a href="{{ url_for('main.dashboard') }}" class="text-link">← Back to Dashboard</a>
+</div>
+
+<section class="panel">
+  <div class="detail-head">
+    <div>
+      <span class="muted">Ticket #{{ ticket.id }} · {{ ticket.category }}</span>
+      <h1>{{ ticket.title }}</h1>
+    </div>
+    <div class="badge-group">
+      <span class="badge priority-{{ ticket.priority|lower }}">{{ ticket.priority }}</span>
+      <span class="badge status-{{ ticket.status|lower|replace(' ', '-') }}">{{ ticket.status }}</span>
+    </div>
+  </div>
+
+  <p class="detail-desc">{{ ticket.description }}</p>
+
+  <div class="meta-grid">
+    <div><strong>Created by:</strong> {{ ticket.creator_name }}</div>
+    <div><strong>Assigned to:</strong> {{ ticket.assignee_name or 'Unassigned' }}</div>
+    <div><strong>Created:</strong> {{ ticket.created_at }}</div>
+    <div><strong>Updated:</strong> {{ ticket.updated_at }}</div>
+  </div>
+
+  {% if can_update_status %}
+  <form method="post" action="{{ url_for('main.update_ticket', ticket_id=ticket.id) }}" class="inline-controls">
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      {% for s in statuses %}
+        <option value="{{ s }}" {% if ticket.status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+
+    {% if g.user.role == 'admin' %}
+    <label for="assigned_to">Assignee</label>
+    <select id="assigned_to" name="assigned_to">
+      <option value="">Unassigned</option>
+      {% for tech in technicians %}
+        <option value="{{ tech.id }}" {% if ticket.assigned_to == tech.id %}selected{% endif %}>{{ tech.username }}</option>
+      {% endfor %}
+    </select>
+    {% endif %}
+
+    <button type="submit" class="btn btn-primary">Save Update</button>
+  </form>
+  {% endif %}
+
+  {% if g.user.role == 'admin' %}
+  <form method="post" action="{{ url_for('main.delete_ticket', ticket_id=ticket.id) }}" class="delete-form" onsubmit="return confirm('Delete this ticket permanently?');">
+    <button type="submit" class="btn btn-danger btn-sm">Delete Ticket</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>Conversation ({{ comments|length }})</h2>
+  <div class="comments">
+    {% for c in comments %}
+      <article class="comment-card">
+        <div class="comment-meta">
+          <strong>{{ c.username }}</strong>
+          <span class="muted">({{ c.role|title }}) · {{ c.created_at }}</span>
+        </div>
+        <p>{{ c.body }}</p>
+      </article>
+    {% else %}
+      <p class="muted">No comments yet.</p>
+    {% endfor %}
+  </div>
+
+  <form method="post" action="{{ url_for('main.add_comment', ticket_id=ticket.id) }}" class="stack-form">
+    <label for="body">Add a comment</label>
+    <textarea id="body" name="body" rows="3" maxlength="1000" required placeholder="Write an update or question..."></textarea>
+    <button type="submit" class="btn btn-primary">Post Comment</button>
+  </form>
+</section>
+{% endblock %}
