@@ -56,6 +56,8 @@ flask-help-desk/
 ├── tests/
 │   └── test_app.py          # pytest test suite
 ├── .github/workflows/ci.yml # GitHub Actions CI
+├── Procfile                 # Production WSGI start command
+├── render.yaml              # Render Blueprint config
 ├── requirements.txt
 ├── run.py
 ├── LICENSE
@@ -79,8 +81,19 @@ Open `http://127.0.0.1:5000` in your browser.
 Run tests:
 
 ```bash
-pytest -v
+python -m pytest -v
 ```
+
+## Deploy to Render (Free Tier)
+
+This repository includes a `render.yaml` Blueprint and `Procfile` preconfigured for Gunicorn:
+
+1. Sign in to [Render](https://render.com) with your GitHub account.
+2. Click **New → Blueprint** (or **New → Web Service**).
+3. Select the **`Hemanthhemu7/flask-help-desk`** repository.
+4. Render automatically detects `render.yaml`, generates a secure `SECRET_KEY`, runs `pip install -r requirements.txt`, and starts the app with `gunicorn run:app --bind 0.0.0.0:$PORT`.
+
+> **Note:** On Render's free tier, the local SQLite database resets whenever the service restarts or redeploys, so the seeded demo accounts remain available for recruiters to test anytime. Set `DATABASE_PATH` to a mounted disk path for persistent storage.
 
 ## Author
 
