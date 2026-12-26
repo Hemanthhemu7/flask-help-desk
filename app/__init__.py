@@ -14,7 +14,9 @@ def create_app(test_config=None):
 
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("SECRET_KEY", "dev-change-this-secret-key"),
-        DATABASE=str(Path(app.instance_path) / "helpdesk.db"),
+        DATABASE=os.environ.get(
+            "DATABASE_PATH", str(Path(app.instance_path) / "helpdesk.db")
+        ),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
     )
