@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}User Management{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Add New User</h2>
+  <form method="post" class="form-grid">
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required maxlength="40" placeholder="Enter username">
+    </div>
+    <div class="field">
+      <label for="password">Password (6+ chars)</label>
+      <input id="password" name="password" type="password" required minlength="6" placeholder="Enter password">
+    </div>
+    <div class="field">
+      <label for="role">Role</label>
+      <select id="role" name="role">
+        {% for r in roles %}
+          <option value="{{ r }}">{{ r|title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field field-wide">
+      <button type="submit" class="btn btn-primary">Create User</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Registered Users</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>#{{ u.id }}</td>
+          <td><strong>{{ u.username }}</strong></td>
+          <td><span class="badge role-{{ u.role }}">{{ u.role|title }}</span></td>
+          <td>{{ u.created_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
