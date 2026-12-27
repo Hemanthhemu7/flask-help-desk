@@ -3,12 +3,9 @@
 A full-stack IT Help Desk ticket management system built with **Python Flask, SQLite, Jinja2, and REST APIs**. Features hashed password authentication, server-enforced role-based access control, parameterized SQL queries, CSV export, automated `pytest` tests, and GitHub Actions CI.
 
 [![CI](https://github.com/Hemanthhemu7/flask-help-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/Hemanthhemu7/flask-help-desk/actions/workflows/ci.yml)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://flask-help-desk.onrender.com)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](#tech-stack)
 [![Flask](https://img.shields.io/badge/Flask-3.x-000000?style=for-the-badge&logo=flask&logoColor=white)](#tech-stack)
 [![SQLite](https://img.shields.io/badge/SQLite-3-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](#tech-stack)
-
-**Live Demo:** [https://flask-help-desk.onrender.com](https://flask-help-desk.onrender.com) *(free tier may take ~30s to wake on first visit)*
 
 ## Demo Accounts
 
